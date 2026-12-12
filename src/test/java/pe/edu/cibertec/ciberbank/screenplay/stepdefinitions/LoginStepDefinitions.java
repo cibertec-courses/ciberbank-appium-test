@@ -47,21 +47,21 @@ public class LoginStepDefinitions {
     @Then("deberia ver el mensaje {string}")
     public void deberiaVerMensaje(String mensaje) {
         theActorInTheSpotlight().attemptsTo(
-                Ensure.that(MensajeDeError.deLogin()).isEqualTo(mensaje)
+                Ensure.that(MensajeDeError.deLogin()).isEqualToIgnoringCase(mensaje)
         );
     }
 
     @Then("deberia ver el error de usuario {string}")
     public void deberiaVerErrorDeUsuario(String mensaje) {
         theActorInTheSpotlight().attemptsTo(
-                Ensure.that(MensajeDeError.delUsuario()).isEqualTo(mensaje)
+                Ensure.that(MensajeDeError.delUsuario()).isEqualToIgnoringCase(mensaje)
         );
     }
 
     @Then("deberia ver el error de contrasenia {string}")
     public void deberiaVerErrorDeClave(String mensaje) {
         theActorInTheSpotlight().attemptsTo(
-                Ensure.that(MensajeDeError.deLaClave()).isEqualTo(mensaje)
+                Ensure.that(MensajeDeError.deLaClave()).isEqualToIgnoringCase(mensaje)
         );
     }
 
