@@ -28,11 +28,7 @@ public class Transferir implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(DashboardPage.BOTON_TRANSFERIR, isVisible())
-                        .forNoMoreThan(10).seconds(),
-                Click.on(DashboardPage.BOTON_TRANSFERIR),
-                WaitUntil.the(TransferenciaPage.CAMPO_MONTO,isVisible())
-                        .forNoMoreThan(10).seconds(),
+                AbrirTransferencia.desdeElDashboard(),
                 Enter.theValue(monto).into(TransferenciaPage.CAMPO_MONTO),
                 OcultarTeclado.siEstaVisible(),
                 Click.on(TransferenciaPage.BOTON_CONTINUAR)

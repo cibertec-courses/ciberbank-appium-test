@@ -3,9 +3,10 @@ Feature: Transferencias en Ciberbank
   Quiero transferir dinero a mis beneficiarios
   Para pagar sin ir a una agencia
 
+  Background:
+    Given que Jaime abre la app CiberBank
 
   Scenario Outline: Monto no permitido
-    Given que Jaime abre la app CiberBank
     And inicia sesion con usuario "<usuario>" y contrasenia "Cibertec123"
     When intenta transferir un monto de "<monto>"
     Then deberia ver el mensaje de transferencia "<mensaje>"
@@ -21,3 +22,15 @@ Feature: Transferencias en Ciberbank
     Examples: Monto mayor al limite
       | usuario | monto | mensaje                                       |
       | jaime   | 3500  | Excede el límite de S/ 3,000.00 por operación |
+
+  @CP-12
+  Scenario: Programa la Transferencia
+    And inicia sesion con usuario "jaime" y contrasenia "Cibertec123"
+    When programa la transferencia para otra fecha
+    Then deberia ver la fecha de hoy
+
+    @CP-14
+    Scenario: Cambiar la cuenta origen
+      And inicia sesion con usuario "jaime" y contrasenia "Cibertec123"
+      When elije la cuenta de origen "Cuenta Corriente Soles - 191-9876543-0-22"
+      Then deberia ver el saldo "Saldo disponible: S/ 12,300.50"
