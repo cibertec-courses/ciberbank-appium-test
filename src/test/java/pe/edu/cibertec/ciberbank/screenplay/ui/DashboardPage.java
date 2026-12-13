@@ -14,4 +14,7 @@ public class DashboardPage {
     public static final Target BOTON_TRANSFERIR = Target.the("boton transferir")
             .located(AppiumBy.id("btn_transferir"));
 
+    public static final Target BOTON_MOVIMIENTOS = Target.the("boton movimientos")
+            .located(AppiumBy.id("btn_movimientos"));
+
 }

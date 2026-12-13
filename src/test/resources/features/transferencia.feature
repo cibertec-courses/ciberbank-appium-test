@@ -29,8 +29,18 @@ Feature: Transferencias en Ciberbank
     When programa la transferencia para otra fecha
     Then deberia ver la fecha de hoy
 
-    @CP-14
-    Scenario: Cambiar la cuenta origen
-      And inicia sesion con usuario "jaime" y contrasenia "Cibertec123"
-      When elije la cuenta de origen "Cuenta Corriente Soles - 191-9876543-0-22"
-      Then deberia ver el saldo "Saldo disponible: S/ 12,300.50"
+  @CP-14
+  Scenario: Cambiar la cuenta origen
+    And inicia sesion con usuario "jaime" y contrasenia "Cibertec123"
+    When elije la cuenta de origen "Cuenta Corriente Soles - 191-9876543-0-22"
+    Then deberia ver el saldo "Saldo disponible: S/ 12,300.50"
+
+  @CP-35 @e2e
+  Scenario: Transferir y revisar el movimiento
+    When inicia sesion con usuario "jaime" y contrasenia "Cibertec123"
+    And transfiere un monto de "250.50"
+    Then deberia ver la constancia "Operación exitosa"
+    When vuelve al inicio
+    Then su saldo principal deberia ser de "S/ 4,599.50"
+    When revisa sus movimientos
+    Then el ultimo movimiento deberia ser de "- S/ 250.50"
