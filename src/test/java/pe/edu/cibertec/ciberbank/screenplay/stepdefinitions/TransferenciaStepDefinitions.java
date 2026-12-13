@@ -9,10 +9,7 @@ import pe.edu.cibertec.ciberbank.screenplay.questions.Constancia;
 import pe.edu.cibertec.ciberbank.screenplay.questions.MensajeDeError;
 import pe.edu.cibertec.ciberbank.screenplay.questions.Movimientos;
 import pe.edu.cibertec.ciberbank.screenplay.questions.Transferencia;
-import pe.edu.cibertec.ciberbank.screenplay.tasks.ConfirmarTransferencia;
-import pe.edu.cibertec.ciberbank.screenplay.tasks.ElegirCuenta;
-import pe.edu.cibertec.ciberbank.screenplay.tasks.ProgramarTransfernecia;
-import pe.edu.cibertec.ciberbank.screenplay.tasks.Transferir;
+import pe.edu.cibertec.ciberbank.screenplay.tasks.*;
 import pe.edu.cibertec.ciberbank.screenplay.ui.ConstanciaPage;
 import pe.edu.cibertec.ciberbank.screenplay.ui.DashboardPage;
 import pe.edu.cibertec.ciberbank.screenplay.ui.MovimientosPage;
@@ -26,24 +23,24 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 public class TransferenciaStepDefinitions {
 
     @When("intenta transferir un monto de {string}")
-    public void intentaTransferir(String monto){
+    public void intentaTransferir(String monto) {
         theActorInTheSpotlight().attemptsTo(Transferir.elMonto(monto));
     }
 
     @Then("deberia ver el mensaje de transferencia {string}")
-    public void deberiaVerMensajeDeTransferencia(String mensaje){
+    public void deberiaVerMensajeDeTransferencia(String mensaje) {
         theActorInTheSpotlight().attemptsTo(
                 Ensure.that(MensajeDeError.deTransferencia()).isEqualToIgnoringCase(mensaje)
         );
     }
 
     @When("programa la transferencia para otra fecha")
-    public void programaLaTransferencia(){
+    public void programaLaTransferencia() {
         theActorInTheSpotlight().attemptsTo(ProgramarTransfernecia.paraOtraFecha());
     }
 
     @Then("deberia ver la fecha de hoy")
-    public void deberiaVerLaFechaDeHoy(){
+    public void deberiaVerLaFechaDeHoy() {
         String hoy = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         theActorInTheSpotlight().attemptsTo(
                 Ensure.that(Transferencia.fecha()).isEqualTo(hoy)
@@ -51,19 +48,19 @@ public class TransferenciaStepDefinitions {
     }
 
     @When("elije la cuenta de origen {string}")
-    public void eligeLaCuentaOrigen(String cuenta){
+    public void eligeLaCuentaOrigen(String cuenta) {
         theActorInTheSpotlight().attemptsTo(ElegirCuenta.deOrigen(cuenta));
     }
 
     @Then("deberia ver el saldo {string}")
-    public void deberiaVerElSaldo(String saldo){
+    public void deberiaVerElSaldo(String saldo) {
         theActorInTheSpotlight().attemptsTo(
                 Ensure.that(Transferencia.saldoDisponible()).isEqualToIgnoringCase(saldo)
         );
     }
 
     @When("transfiere un monto de {string}")
-    public void transfiere(String monto){
+    public void transfiere(String monto) {
         theActorInTheSpotlight().attemptsTo(
                 Transferir.elMonto(monto),
                 ConfirmarTransferencia.yAceptar()
@@ -71,39 +68,32 @@ public class TransferenciaStepDefinitions {
     }
 
     @Then("deberia ver la constancia {string}")
-    public void deberiaVerLaConstancia(String titulo){
+    public void deberiaVerLaConstancia(String titulo) {
         theActorInTheSpotlight().attemptsTo(
-                WaitUntil.the(ConstanciaPage.TITULO, isVisible())
-                        .forNoMoreThan(10).seconds(),
                 Ensure.that(Constancia.titulo()).isEqualToIgnoringCase(titulo)
         );
     }
 
     @When("vuelve al inicio")
-    public void vuelveAlInicio(){
+    public void vuelveAlInicio() {
         theActorInTheSpotlight().attemptsTo(
-                Click.on(ConstanciaPage.BOTON_IR_INICIO),
-                WaitUntil.the(DashboardPage.SALDO_PRINCIPAL, isVisible())
-                        .forNoMoreThan(10).seconds()
+                VolverAlInicio.desdeLaConsntancia()
         );
     }
 
     @Then("revisa sus movimientos")
-    public void revisaSusMovimientos(){
+    public void revisaSusMovimientos() {
         theActorInTheSpotlight().attemptsTo(
-                Click.on(DashboardPage.BOTON_MOVIMIENTOS),
-                WaitUntil.the(MovimientosPage.MONTO_MAS_RECIENTE, isVisible())
-                        .forNoMoreThan(10).seconds()
+                RevisarMovimientos.desdeElDashboard()
         );
     }
 
     @Then("el ultimo movimiento deberia ser de {string}")
-    public void elUltimoMovimientoDeberiaSer(String monto){
+    public void elUltimoMovimientoDeberiaSer(String monto) {
         theActorInTheSpotlight().attemptsTo(
                 Ensure.that(Movimientos.montoMasReciente()).isEqualToIgnoringCase(monto)
         );
     }
-
 
 
 }
